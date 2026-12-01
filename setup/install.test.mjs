@@ -17,6 +17,12 @@ test("installer preserves unknown config keys and backs up replacements", async 
     await writeFile(path.join(vault, ".obsidian/daily-notes.json"), JSON.stringify({ folder: "Old", template: "Old.md", format: "old", custom: true }));
     await writeFile(path.join(vault, ".obsidian/community-plugins.json"), JSON.stringify(["other-plugin"]));
     await writeFile(path.join(vault, ".obsidian/plugins/quickadd/manifest.json"), "{}\n");
+    await mkdir(path.join(vault, "Templates"), { recursive: true });
+    await writeFile(path.join(vault, "Templates/Periodic Review.md"), "Existing review template\n");
+    const plan = await exec(process.execPath, [path.join(repoRoot, "setup/install.mjs"), "--vault", vault, "--dry-run", "--backup-dir", backup], { cwd: repoRoot });
+    assert.match(plan.stdout, /PLAN copy Templates\/Periodic Review\.md/);
+    assert.equal(await readFile(path.join(vault, "Templates/Periodic Review.md"), "utf8"), "Existing review template\n");
+    assert.equal(JSON.parse(await readFile(path.join(vault, ".obsidian/daily-notes.json"), "utf8")).folder, "Old");
 
     await exec(process.execPath, [path.join(repoRoot, "setup/install.mjs"), "--vault", vault, "--apply", "--backup-dir", backup], { cwd: repoRoot });
     const verification = await exec(process.execPath, [path.join(repoRoot, "setup/verify.mjs"), "--vault", vault], { cwd: repoRoot });
@@ -33,6 +39,11 @@ test("installer preserves unknown config keys and backs up replacements", async 
     await readFile(path.join(vault, ".obsidian/plugins/journal-flow-click-guard/manifest.json"));
     await readFile(path.join(vault, ".obsidian/plugins/journal-flow-click-guard/main.js"));
     await readFile(path.join(vault, ".obsidian/plugins/journal-flow-click-guard/card-click-guard.js"));
+    assert.equal(
+      await readFile(path.join(vault, "Templates/Periodic Review.md"), "utf8"),
+      await readFile(path.join(repoRoot, "Templates/Periodic Review.md"), "utf8"),
+    );
+    assert.equal(await readFile(path.join(backup, "Templates/Periodic Review.md"), "utf8"), "Existing review template\n");
     await readFile(path.join(backup, ".obsidian/daily-notes.json"));
     await readFile(path.join(backup, ".obsidian/community-plugins.json"));
     await rm(path.join(vault, ".obsidian/community-plugins.json"));

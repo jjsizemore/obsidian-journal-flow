@@ -3,6 +3,7 @@
   "sourceRoot": "..",
   "files": [
     { "source": "Templates/Daily Note.md", "destination": "Templates/Daily Note.md" },
+    { "source": "Templates/Periodic Review.md", "destination": "Templates/Periodic Review.md" },
     { "source": "Templates/Journal/Check-in.md", "destination": "Templates/Journal/Check-in.md" },
     { "source": "Templates/Journal/Analyze Thought.md", "destination": "Templates/Journal/Analyze Thought.md" },
     { "source": "Scripts/Journal Flow.md", "destination": "Scripts/Journal Flow.md" },

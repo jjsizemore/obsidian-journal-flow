@@ -300,3 +300,50 @@ test("creates only Daily on daily-note creation, then creates Journal on first e
   assert.ok(vault.folders.has(`Journal/${today}`));
   assert.equal(vault.getMarkdownFiles().filter((file) => file.parent.path === `Journal/${today}` && frontmatter(vault.contents.get(file.path)).type === "check-in").length, 1);
 });
+
+test("returning after missed days starts fresh without migrating or changing old tasks", async () => {
+  const { app, daily, vault } = seedVault("2026-01-01");
+  const oldContent = (await vault.read(daily)) + "\n- [ ] OLD-UNFINISHED: reconcile December\n";
+  await vault.modify(daily, oldContent);
+  const filesBefore = [...vault.files.keys()];
+  const created = await loadAutomation().__test.getOrCreateDailyNote(app, "2026-01-05");
+  const content = await vault.read(created);
+
+  assert.equal(await vault.read(daily), oldContent);
+  assert.deepEqual([...vault.files.keys()], [...filesBefore, created.path]);
+  assert.deepEqual([...vault.folders], ["Daily", "Daily/2026-01-05"]);
+  assert.doesNotMatch(content, /OLD-UNFINISHED|\{\{(?:date|time):/);
+  assert.match(content, /date: "2026-01-05"/);
+  assert.equal(app.workspace.activeFile.path, created.path);
+});
+
+test("optional CBT links preserve filled anchors and all unrelated daily text", async () => {
+  const { app, daily, vault } = seedVault();
+  const automation = loadAutomation();
+  const today = localDate(new Date());
+  vault.files.delete(daily.path);
+  vault.contents.delete(daily.path);
+  const created = await automation.__test.getOrCreateDailyNote(app, today);
+  const filled = (await vault.read(created))
+    .replace("**Main thread:**", "**Main thread:** Release the coordinator")
+    .replace("**Afternoon #1 — re-choose deliberately:**", "**Afternoon #1 — re-choose deliberately:** Study")
+    .replace("**One adjustment:**", "**One adjustment:** Stop watching agents")
+    + "\nMy unrelated personal note.\n";
+  await vault.modify(created, filled);
+  const params = { app, quickAddApi: makeQuickAdd(), obsidian: {} };
+
+  await automation.checkIn(params);
+  await automation.analyzeThought(params);
+
+  const entries = vault.getMarkdownFiles().filter((file) => file.parent.path === `Journal/${today}`);
+  const checkIn = entries.find((file) => frontmatter(vault.contents.get(file.path)).type === "check-in");
+  const thought = entries.find((file) => frontmatter(vault.contents.get(file.path)).type === "guided-journal");
+  let after = await vault.read(created);
+  for (const entry of [checkIn, thought]) {
+    const link = `- [[${entry.path.replace(/\.md$/, "")}|${entry.basename}]]`;
+    assert.ok(after.includes(link));
+    assert.ok((await vault.read(entry)).includes(`daily_note: "[[Daily/${today}/${today}]]"`));
+    after = after.replace(`${link}\n`, "");
+  }
+  assert.equal(after.replace(/\n{3,}/g, "\n\n"), filled.replace(/\n{3,}/g, "\n\n"));
+});
