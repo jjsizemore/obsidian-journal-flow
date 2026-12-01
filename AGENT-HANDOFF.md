@@ -15,6 +15,7 @@ Before applying, enumerate and record `.obsidian` directories at the canonical p
 ```text
 Templates/
 ├── Daily Note.md
+├── Periodic Review.md
 └── Journal/
     ├── Check-in.md
     └── Analyze Thought.md
@@ -38,6 +39,7 @@ Plugins/
 2. Install `Templates/Daily Note.md` at `Templates/Daily Note.md`.
 3. Install specialized templates under `Templates/Journal/`.
 4. Install `Scripts/Journal Flow.md` under `Scripts/`.
+   Include `Templates/Periodic Review.md` at its identical manifest destination; use core Templates in a separate review note, not a daily migration macro.
 5. Create `.obsidian/snippets/` if needed and install `journal-flow.css`.
 6. Install and enable `journal-flow-click-guard` under `.obsidian/plugins/` when Live Preview card click protection is wanted; do not edit undocumented Obsidian configuration JSON.
 7. Install QuickAdd from Obsidian's Community plugins; it is not bundled. The installer only copies the Journal Flow package and Click Guard; do not edit undocumented Obsidian configuration JSON.
@@ -117,3 +119,7 @@ Reload CSS snippets and enable journal-flow
 - Existing Journal date folders and notes remain untouched.
 - The workflow works on macOS and iOS using the synced Markdown QuickAdd user script.
 - The CSS is optional; the workflow remains usable when disabled.
+
+## Refocused daily flow
+
+Follow [ADR-0002](docs/architecture/adr/0002-journal-refocus.md): morning carryover audit and main/admin/future Top 3; midday delegated status and afternoon re-choice; evening reconciliation, parking, and tomorrow nomination. Full CBT is conditional. Periodic done/delete/re-choose decisions stay outside daily creation; do not copy unfinished tasks or rewrite historical notes. Apple Reminders remains capture/park. Structured's role remains unresolved.
