@@ -23,6 +23,7 @@ Copy these folders into the vault:
 ```text
 Templates/
 ├── Daily Note.md
+├── Periodic Review.md
 └── Journal/
     ├── Check-in.md
     └── Analyze Thought.md
@@ -89,7 +90,7 @@ Date format: YYYY-MM-DD
 Time format: HH:mm
 ```
 
-The Daily Note is a general day-level template. Check-in and Analyze Thought are specialized journal-entry templates under `Templates/Journal`.
+The Daily Note contains three small anchors for direction, relief, and reconciliation. Check-in and Analyze Thought are optional specialized journal-entry templates under `Templates/Journal`. Periodic Review is a separate weekly/monthly template, not part of daily creation.
 
 ## 4. Configure Daily notes
 
@@ -110,7 +111,7 @@ Daily/2026-08-13/2026-08-13.md
 
 Creating a Daily Note does not create a Journal folder or Journal entry. The Journal folder is created only when a journal workflow runs.
 
-The Daily Note contains general sections for Schedule, Activities, Journal, Thoughts, Notes, and Tasks. The Journal section contains managed Check-ins and Analyze Thoughts subsections. Obsidian headings are foldable on macOS and iOS.
+The Daily Note leads with Morning release / pre-flight (carryover audit and main/admin/future Top 3), Midday reset (delegated status, blocked-on-me exceptions, afternoon #1), and Evening close (actual/unplanned work, feelings, adjustment, parked loops, tomorrow nomination). Aim for ~2 minutes each; fragments count and missed days have no catch-up penalty. Work window prompts support hard starts, soft ends, and a ~5-minute parking note. The optional Journal section retains managed Check-ins and Analyze Thoughts subsections. Obsidian headings are foldable on macOS and iOS.
 
 ## 5. Configure QuickAdd
 
@@ -165,9 +166,9 @@ Choose any conflict-free keys that fit your existing setup.
 
 ## 6. Use the workflow
 
-1. Open a Daily Note.
-2. Run **New Check-in** or **New Analyze Thought** from the command palette, hotkey, or mobile toolbar.
-3. The standalone note is created under `Journal/YYYY-MM-DD/`.
+1. Open a fresh Daily Note and use whichever of the three anchors is useful now; do not catch up missed days. The brain remains the current source of truth; Apple Reminders captures/parks tasks, not a journal task database.
+2. Only when off-balance, unfocused, or mentally messy, optionally run **New Check-in** or **New Analyze Thought** from the command palette, hotkey, or mobile toolbar.
+3. The optional standalone note is created under `Journal/YYYY-MM-DD/`.
 4. The Daily Note receives a canonical link under:
 
 ```text
@@ -179,6 +180,16 @@ Choose any conflict-free keys that fit your existing setup.
 5. Complete the entry in its own note.
 
 The link is persisted Markdown, not merely a live search result. Journal folders are created lazily on first journal entry creation.
+
+### Work windows and periodic review
+
+Choose a hard START time/first action and a soft END decision point. Wrap with a ~5-minute parking note (state, next step, loose ends) or extend deliberately with a new decision time. Ask “What do I fear will go wrong if I stop now?” Concrete fear becomes a handoff constraint/check, then stop; vague comfort/momentum means stop anyway. Delegable SWE succeeds when the coordinator agent can continue without you. Coordinators/watchdogs own stall-watching; surface only blocked-on-you exceptions. Only-you study/decisions may justify an extension.
+
+Weekly/monthly when useful, create a separate review note in your chosen location and use **Templates: Insert template → Periodic Review**. No new macro or plugin is needed. Review perspective and rescue forgotten items from Reminders/selected old notes; explicitly choose done / delete / deliberately re-choose. Deletion is your task decision, never automated note deletion. Re-choose a next action in Reminders or nominate a future Top 3; never copy all unfinished tasks. Skipped reviews create no review debt.
+
+Structured's role (stay, plan differently, or go) is an explicit open decision, not an assumed integration or removal. See [ADR-0002](docs/architecture/adr/0002-journal-refocus.md).
+
+After a separately authorized install and full reload, user-owned macOS/iOS UAT: return after a gap without catch-up; try each anchor in ~2 minutes; audit obvious carryover, release a delegated block, park a stop fear, optionally create both CBT entry types, and insert a periodic review separately. Automated checks do not establish platform usability or emotional relief.
 
 ## 7. Date and Daily Note selection
 

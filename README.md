@@ -1,11 +1,13 @@
 # Obsidian Daily Note and Journal Flow
 
-A cross-platform Obsidian workflow for a general Daily Note with standalone guided journal entries.
+A cross-platform Obsidian journal for direction, relief, and reconciliation: three small daily anchors, with conditional standalone CBT entries.
 
 ## What this package provides
 
-- A general Daily Note with sections for schedule, activities, journal links, thoughts, notes, and tasks.
-- Standalone **Check-in** and **Analyze Thought** notes stored under dated `Journal` folders.
+- Morning release / pre-flight, midday reset, and evening close (~2 minutes each). Fragments count; missed days incur no catch-up debt.
+- Typed Top 3: a main thread, a nagging/admin clear, and a future/long-term step.
+- A separate weekly/monthly Periodic Review for perspective and deliberate done / delete / re-choose decisions, never automatic daily task migration.
+- Optional standalone **Check-in** and **Analyze Thought** notes when off-balance, unfocused, or mentally messy, stored under dated `Journal` folders.
 - Persisted canonical links from each Daily Note to its journal entries.
 - A QuickAdd workflow that runs on macOS and iOS.
 - The Click Guard plugin prevents accidental Live Preview edits on card backgrounds while preserving controls, labels, and links. Use Ctrl+click (Cmd+click on macOS), Alt+click, or double-click to intentionally edit card text.
@@ -25,22 +27,27 @@ Journal/
 
 Templates/
 ├── Daily Note.md
+├── Periodic Review.md
 └── Journal/
     ├── Check-in.md
     └── Analyze Thought.md
 ```
 
-The Daily Note is the general day-level workspace. Journal entries are specialized child notes in a separate domain folder. The Journal folder is created lazily when the first journal workflow runs.
+The Daily Note gives direction and reconciles the day; it is not a task store. Brain remains the current source of truth; Apple Reminders is the capture/park tool. Journal entries remain specialized child notes. The Journal folder is created lazily when the first journal workflow runs.
 
 ## Workflow
 
-1. Open today's Daily Note.
-2. Run the `New Check-in` or `New Analyze Thought` QuickAdd command.
-3. The standalone entry is created under `Journal/YYYY-MM-DD/`.
-4. The Daily Note receives one canonical link under the matching subtype heading.
-5. If the active note's date differs from the clock date, choose whether to use the active note or create/open today's Daily Note.
+1. **Morning:** audit the obvious carryover focus before diving in; what would it crowd out? Choose main/admin/future Top 3.
+2. **Midday:** check delegated threads (moving / stalled / done); handle only blocked-on-you exceptions and re-choose afternoon #1. Coordinators/watchdogs own stall-watching.
+3. **Evening:** name actual and unplanned work, what worked/didn't, feelings and a balanced view, one adjustment. Park open loops in Reminders; nominate tomorrow's main thread for a fresh morning audit.
 
-The same commands and synced Markdown user script work on macOS and iOS.
+Use hard START edges and soft END decision points: wrap with a ~5-minute parking note (state, next step, loose ends), or extend deliberately. Ask “What do I fear will go wrong if I stop now?” Turn concrete fear into a handoff constraint/check, then stop; vague comfort/momentum means stop anyway. Delegable SWE succeeds when an agent can continue without you; only-you study/decisions may justify extending.
+
+When useful, run `New Check-in` or `New Analyze Thought`. The entry is created under `Journal/YYYY-MM-DD/` and linked once under its Daily Note subtype. A date mismatch lets you choose the active note or today's note. Existing commands and synced Markdown script work on macOS and iOS; platform UAT remains user-owned.
+
+For periodic perspective, create a separate note wherever you keep reviews and insert `Periodic Review` with core Templates. Rescue forgotten items from Reminders/selected old notes; decide done, delete, or deliberately re-choose. No backlog is copied into a new day; a missed review creates no debt.
+
+**Open decision:** Structured's role (stay, plan differently, or go) is unresolved; this workflow makes no integration/removal decision. See [ADR-0002](docs/architecture/adr/0002-journal-refocus.md), the [spec](docs/refocus-spec.md), and [tickets](docs/refocus-tickets.md).
 
 ## Plugins
 

@@ -95,4 +95,4 @@ tags:
 > [!journal-action] Check-in complete
 > Is a particular thought contributing to how you feel?
 >
-> Run the `New Analyze Thought` QuickAdd command. It creates a standalone guided note in this Daily Note's folder and adds its link under **Analyze Thoughts**.
+> Run the `New Analyze Thought` QuickAdd command only if useful. It creates a standalone guided note under `Journal/YYYY-MM-DD/` and adds its link to the Daily Note under **Analyze Thoughts**.
